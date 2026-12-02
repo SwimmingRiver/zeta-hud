@@ -12,3 +12,6 @@
   - 해시와 iframe src에 토큰이 들어 있을 수 있어서 `host` 비교 외에는 읽지도, 로그를 남기지도 않는다.
 - **결정: 탭별 연결 상태는 `chrome.storage.session`에 저장**
   - 브라우저를 닫으면 사라지는 휘발성 정보다. 대화 보드(영구)는 Step 3부터 `chrome.storage.local`에 둔다.
+
+### 확인 결과
+- `frame.pingpong.ai` iframe에 `all_frames: true`로 content script가 주입되는 것을 실제 제타 대화방에서 확인함. service worker가 `sender.tab.url`로 대화방 uuid를 얻어 사이드 패널에 표시됨.

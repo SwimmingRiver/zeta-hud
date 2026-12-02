@@ -308,7 +308,7 @@ interface StoryBoard {
 - [x] 메시지 식별자: 없음 (`data-*`·ID 없음 → DOM 순서 사용)
 - [ ] 대사/지문 구분 (후순위: 수동 핀·자동 제안에만 필요)
 - [x] 채팅 iframe 호스트: `frame.pingpong.ai`
-- [ ] content script가 `all_frames`로 iframe에 실제 주입되는지
+- [x] content script가 `all_frames`로 iframe에 실제 주입됨 (2026-12-02, 사이드 패널에서 대화방 uuid·프레임 연결 확인)
 - [x] 상태창 DOM 구조 (5.1.1 위 3.1 참고)
 - [ ] 라벨이 플롯마다 같은지
 - [x] 접힌 상태창: 상세 줄 DOM에서 제거, 날짜 한 줄 + `...`만 남음
