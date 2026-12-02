@@ -42,7 +42,11 @@ export function App() {
           <dt>채팅 프레임 연결</dt>
           <dd>{conn.frameConnected ? '연결됨' : '대기 중 (새로고침해 보세요)'}</dd>
           <dt>감지한 상태창</dt>
-          <dd>{conn.statusWindowCount}개</dd>
+          <dd>
+            펼침 {conn.expandedCount}개 · 접힘 {conn.collapsedCount}개
+          </dd>
+          <dt>최신 상태창 인물</dt>
+          <dd>{conn.latestCharacters.length ? conn.latestCharacters.join(', ') : '없음'}</dd>
         </dl>
       )}
     </main>

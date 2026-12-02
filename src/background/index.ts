@@ -9,7 +9,9 @@ async function updateTab(tabId: number, patch: Partial<TabConnection>) {
   const next: TabConnection = {
     roomId: null,
     frameConnected: false,
-    statusWindowCount: 0,
+    expandedCount: 0,
+    collapsedCount: 0,
+    latestCharacters: [],
     ...prev,
     ...patch,
     updatedAt: Date.now(),
@@ -24,7 +26,9 @@ chrome.runtime.onMessage.addListener((msg: ContentMessage, sender) => {
   void updateTab(tab.id, {
     roomId: extractRoomId(tab.url),
     frameConnected: true,
-    statusWindowCount: msg.statusWindowCount,
+    expandedCount: msg.expandedCount,
+    collapsedCount: msg.collapsedCount,
+    latestCharacters: msg.latestCharacters,
   });
 });
 
