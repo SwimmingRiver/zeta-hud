@@ -3,6 +3,8 @@ import { CATEGORIES, CATEGORY_LABELS, type CardPatch } from '../shared/cards';
 import type { PanelMessage } from '../shared/messages';
 import type { Category, StateCard } from '../shared/types';
 
+const ALT_KEY = navigator.platform.toLowerCase().includes('mac') ? 'Option' : 'Alt';
+
 const send = (msg: PanelMessage) => void chrome.runtime.sendMessage(msg);
 
 /** 입력 중에는 로컬 상태만 바꾸고, 포커스를 잃을 때 저장한다(타이핑마다 storage 쓰기 방지). */
@@ -55,7 +57,10 @@ export function Cards({ roomId, cards }: { roomId: string; cards: StateCard[] })
   return (
     <section className="cards">
       <h2 className="section-title">내 카드</h2>
-      {cards.length === 0 && <p className="empty">채팅에서 문장을 드래그하면 📌 버튼으로 카드를 만들 수 있어요.</p>}
+      <p className="empty">
+        채팅에서 문장을 드래그하면 📌 버튼으로 카드를 만들 수 있어요. 최근 메시지는 <kbd>{ALT_KEY}</kbd>를 누른 채
+        드래그하세요.
+      </p>
       {CATEGORIES.map((cat) => {
         const list = cards.filter((c) => c.category === cat);
         if (!list.length) return null;

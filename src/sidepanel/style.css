@@ -81,3 +81,4 @@ main { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .add-row { display: flex; gap: 6px; }
 .add-row button { font: inherit; color: var(--fg); background: transparent; border: 1px dashed var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
 .add-row button:hover { border-color: var(--accent); color: var(--accent); }
+kbd { font: 11px/1 ui-monospace, monospace; padding: 1px 4px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; }

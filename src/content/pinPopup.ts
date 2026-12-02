@@ -76,7 +76,8 @@ export function setupPinPopup() {
     });
   };
 
-  document.addEventListener('mouseup', onSelectionEnd);
+  // mouseup이 아니라 pointerup: 제타가 pointerdown을 preventDefault하는 메시지에서는 mouseup이 발생하지 않는다.
+  document.addEventListener('pointerup', onSelectionEnd);
   document.addEventListener('keyup', (e) => (e.key === 'Escape' ? hide() : e.shiftKey && onSelectionEnd(e)));
   document.addEventListener('scroll', hide, { capture: true, passive: true });
 }

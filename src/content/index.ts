@@ -2,6 +2,7 @@ import type { ContentMessage } from '../shared/messages';
 import { isZetaFrame } from '../shared/room';
 import { loadSettings, SETTINGS_KEY, type Settings } from '../shared/settings';
 import { markCaptured, setHideCaptured } from './hideStatus';
+import { installAltSelect } from './altSelect';
 import { setupPinPopup } from './pinPopup';
 import { findStatusWindows, parseStatusWindow } from './statusParser';
 
@@ -46,6 +47,7 @@ if (isZetaFrame(location.hash)) {
   });
 
   setupPinPopup();
+  installAltSelect(window);
 
   // 진입 시 백필: 이미 화면에 있는 상태창을 바로 수집한다.
   collect();
