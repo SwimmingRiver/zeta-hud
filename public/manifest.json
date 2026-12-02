@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "HUD for zeta (비공식)",
+  "description": "제타 상태창을 대화와 분리된 사이드 패널에 항상 보여주는 비공식 확장 프로그램",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "tabs"],
+  "host_permissions": ["https://zeta-ai.io/*", "https://frame.pingpong.ai/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "HUD for zeta 열기" },
+  "content_scripts": [
+    {
+      "matches": ["https://frame.pingpong.ai/*"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
