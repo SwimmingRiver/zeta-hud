@@ -58,8 +58,7 @@ export function Cards({ roomId, cards }: { roomId: string; cards: StateCard[] })
     <section className="cards">
       <h2 className="section-title">내 카드</h2>
       <p className="empty">
-        채팅에서 문장을 드래그하면 📌 버튼으로 카드를 만들 수 있어요. 최근 메시지는 <kbd>{ALT_KEY}</kbd>를 누른 채
-        드래그하세요.
+        채팅에서 <kbd>{ALT_KEY}</kbd>를 누른 채 문장을 드래그하면 📌 버튼으로 카드를 만들 수 있어요.
       </p>
       {CATEGORIES.map((cat) => {
         const list = cards.filter((c) => c.category === cat);

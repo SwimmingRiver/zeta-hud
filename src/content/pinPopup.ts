@@ -63,21 +63,45 @@ export function setupPinPopup() {
     setTimeout(hide, 1000);
   };
 
-  const onSelectionEnd = (e: Event) => {
+  // Option(Alt)을 누른 채 시작한 선택에서만 팝업을 띄운다. 그냥 드래그(복사 등)에는 끼어들지 않는다.
+  // altSelect가 window 캡처에서 Alt+pointerdown 전달을 멈추므로, 이 리스너는 그보다 먼저(window 캡처, 먼저 등록) 받아야 한다.
+  let altAtDown = false;
+  const onPointerDown = (e: PointerEvent | MouseEvent) => {
     if (e.composedPath().includes(host)) return; // 팝업 안 클릭
+    altAtDown = e.altKey;
+  };
+
+  const onPointerUp = (e: PointerEvent | MouseEvent) => {
+    if (e.composedPath().includes(host)) return;
+    const wanted = altAtDown;
+    altAtDown = false;
     // 클릭 직후 selection이 확정되도록 한 틱 미룬다.
     setTimeout(() => {
       const sel = getSelection();
       const selected = sel && !sel.isCollapsed ? sel.toString().trim() : '';
-      if (!selected || !sel?.rangeCount) return hide();
+      if (!wanted || !selected || !sel?.rangeCount) return hide();
       text = selected;
       renderPinButton();
       showAt(sel.getRangeAt(0).getBoundingClientRect());
     });
   };
 
+  const onKeyUp = (e: KeyboardEvent) => e.key === 'Escape' && hide();
+
+  window.addEventListener('pointerdown', onPointerDown, { capture: true });
   // mouseup이 아니라 pointerup: 제타가 pointerdown을 preventDefault하는 메시지에서는 mouseup이 발생하지 않는다.
-  document.addEventListener('pointerup', onSelectionEnd);
-  document.addEventListener('keyup', (e) => (e.key === 'Escape' ? hide() : e.shiftKey && onSelectionEnd(e)));
+  window.addEventListener('pointerup', onPointerUp, { capture: true });
+  document.addEventListener('keyup', onKeyUp);
   document.addEventListener('scroll', hide, { capture: true, passive: true });
+
+  return {
+    isOpen: () => !pop.hidden,
+    destroy: () => {
+      window.removeEventListener('pointerdown', onPointerDown, { capture: true });
+      window.removeEventListener('pointerup', onPointerUp, { capture: true });
+      document.removeEventListener('keyup', onKeyUp);
+      document.removeEventListener('scroll', hide, { capture: true });
+      host.remove();
+    },
+  };
 }
