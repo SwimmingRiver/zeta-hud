@@ -2,6 +2,7 @@ import type { ContentMessage } from '../shared/messages';
 import { isZetaFrame } from '../shared/room';
 import { loadSettings, SETTINGS_KEY, type Settings } from '../shared/settings';
 import { markCaptured, setHideCaptured } from './hideStatus';
+import { setupPinPopup } from './pinPopup';
 import { findStatusWindows, parseStatusWindow } from './statusParser';
 
 // frame.pingpong.ai는 제타 외 서비스에서도 쓰일 수 있으므로 제타가 부모일 때만 동작한다.
@@ -43,6 +44,8 @@ if (isZetaFrame(location.hash)) {
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && SETTINGS_KEY in changes) void loadSettings().then(applySettings);
   });
+
+  setupPinPopup();
 
   // 진입 시 백필: 이미 화면에 있는 상태창을 바로 수집한다.
   collect();

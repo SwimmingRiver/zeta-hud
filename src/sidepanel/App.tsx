@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Cards } from './Cards';
 import { useActiveBoard, useSettings } from './hooks';
 import { StatusBoard } from './StatusBoard';
 
@@ -69,6 +70,8 @@ export function App() {
           <StatusBoard snapshot={snapshots[index]!} prev={snapshots[index - 1]} />
         </>
       )}
+
+      <Cards roomId={conn.roomId} cards={board?.cards ?? []} />
     </main>
   );
 }

@@ -58,3 +58,26 @@ main { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .toggle { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .toggle input { margin-top: 3px; accent-color: var(--accent); }
 .toggle small { display: block; color: var(--muted); font-size: 12px; }
+
+.section-title { font-size: 14px; margin: 8px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.cards { display: flex; flex-direction: column; gap: 8px; }
+.cards .empty { margin: 0; }
+.group h3 { margin: 0 0 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.group { display: flex; flex-direction: column; gap: 6px; }
+.pin { background: var(--card); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.pin-head { display: flex; gap: 4px; align-items: center; }
+.pin input, .pin textarea, .pin select {
+  font: inherit; color: var(--fg); background: transparent; border: 1px solid transparent;
+  border-radius: 6px; padding: 2px 4px; min-width: 0;
+}
+.pin input:hover, .pin textarea:hover, .pin input:focus, .pin textarea:focus { border-color: var(--line); outline: none; background: var(--bg); }
+.pin-title { flex: 1; font-weight: 600; }
+.pin-status { width: 6em; color: var(--accent); }
+.pin textarea { resize: vertical; }
+.pin select { align-self: flex-start; color: var(--muted); font-size: 12px; border-color: var(--line); }
+.pin blockquote { margin: 0; padding: 4px 8px; border-left: 3px solid var(--line); color: var(--muted); font-size: 12px; white-space: pre-wrap; max-height: 6em; overflow: auto; }
+.icon { all: unset; cursor: pointer; color: var(--muted); padding: 0 4px; }
+.icon:hover { color: var(--lose); }
+.add-row { display: flex; gap: 6px; }
+.add-row button { font: inherit; color: var(--fg); background: transparent; border: 1px dashed var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.add-row button:hover { border-color: var(--accent); color: var(--accent); }
