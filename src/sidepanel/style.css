@@ -54,3 +54,7 @@ main { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .chip.gained { border-color: var(--gain); color: var(--gain); font-weight: 600; }
 .chip.lost { border-style: dashed; color: var(--lose); text-decoration: line-through; }
 .departed { margin: 0; color: var(--muted); font-size: 12px; }
+
+.toggle { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.toggle input { margin-top: 3px; accent-color: var(--accent); }
+.toggle small { display: block; color: var(--muted); font-size: 12px; }

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useActiveBoard } from './hooks';
+import { useActiveBoard, useSettings } from './hooks';
 import { StatusBoard } from './StatusBoard';
 
 export function App() {
   const { conn, board } = useActiveBoard();
+  const [settings, updateSettings] = useSettings();
   const snapshots = board?.snapshots ?? [];
   const last = snapshots.length - 1;
 
@@ -31,6 +32,18 @@ export function App() {
 
   return (
     <main>
+      <label className="toggle">
+        <input
+          type="checkbox"
+          checked={settings.hideStatusInChat}
+          onChange={(e) => updateSettings({ hideStatusInChat: e.target.checked })}
+        />
+        <span>
+          대화창에서 상태창 숨기기
+          <small>패널에 반영된 상태창만 숨겨요. 접힌 상태창은 그대로 보여요.</small>
+        </span>
+      </label>
+
       {conn.latestIsCollapsed && (
         <p className="notice">최신 상태창이 접혀 있어 읽지 못했어요. 대화창에서 펼치면 바로 반영됩니다.</p>
       )}
@@ -54,7 +67,6 @@ export function App() {
             {picked !== null && <button onClick={() => setPicked(null)}>최신으로</button>}
           </nav>
           <StatusBoard snapshot={snapshots[index]!} prev={snapshots[index - 1]} />
-          <p className="hint">사이드 패널에 상태가 계속 보이니, 대화창의 상태창은 ▲로 접어 두어도 괜찮아요.</p>
         </>
       )}
     </main>

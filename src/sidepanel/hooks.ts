@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { tabKey, type TabConnection } from '../shared/messages';
+import { defaultSettings, SETTINGS_KEY, type Settings } from '../shared/settings';
 import { boardKey, type StoryBoard } from '../shared/types';
 
 /** chrome.storage 한 키를 구독한다. */
@@ -20,6 +21,14 @@ function useStorageValue<T>(area: 'local' | 'session', key: string | null): T | 
     };
   }, [area, key]);
   return value;
+}
+
+export function useSettings(): [Settings, (patch: Partial<Settings>) => void] {
+  const stored = useStorageValue<Partial<Settings>>('local', SETTINGS_KEY);
+  const settings = { ...defaultSettings, ...stored };
+  const update = (patch: Partial<Settings>) =>
+    void chrome.storage.local.set({ [SETTINGS_KEY]: { ...settings, ...patch } });
+  return [settings, update];
 }
 
 function useActiveTabId(): number | null {
