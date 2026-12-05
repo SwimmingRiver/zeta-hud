@@ -49,7 +49,7 @@ function onContentMessage(msg: ContentMessage, tab: chrome.tabs.Tab & { id: numb
     if (!roomId) return;
     const visible = msg.visible.map((s) => ({ ...s, capturedAt: 0 }));
     void mutateBoard(roomId, (board) => {
-      const snapshots = mergeTimeline(board.snapshots, visible, Date.now());
+      const snapshots = mergeTimeline(board.snapshots, visible, Date.now(), msg.atEnd);
       return snapshots.length === board.snapshots.length ? board : { ...board, snapshots };
     });
   } else if (msg.type === 'pin' && roomId) {

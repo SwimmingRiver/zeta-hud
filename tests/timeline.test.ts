@@ -48,6 +48,23 @@ describe('mergeTimeline', () => {
     expect(merged.map((s) => s.capturedAt)).toEqual([5, 9]);
   });
 
+  it('회귀 방지: 맨 아래가 아닐 때 겹치는 게 없으면 예전 턴으로 보고 앞에 넣는다 (제타는 위로 올리면 최신 메시지를 DOM에서 지움)', () => {
+    const stored = [snap('c'), snap('d')];
+    const merged = mergeTimeline(stored, [snap('a'), snap('b')], 1, false);
+    expect(hashes(merged)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('맨 아래가 아닐 때 이력 중간의 빈 턴은 기준점 뒤, 이후 기록 앞에 들어간다', () => {
+    const stored = [snap('a'), snap('b'), snap('e'), snap('f')];
+    const merged = mergeTimeline(stored, [snap('b'), snap('c'), snap('d')], 1, false);
+    expect(hashes(merged)).toEqual(['a', 'b', 'c', 'd', 'e', 'f']);
+  });
+
+  it('맨 아래가 아니어도 이미 아는 턴만 보이면 그대로다', () => {
+    const stored = [snap('a'), snap('b'), snap('c')];
+    expect(hashes(mergeTimeline(stored, [snap('a'), snap('b')], 1, false))).toEqual(['a', 'b', 'c']);
+  });
+
   it('같은 입력을 반복 병합해도 변하지 않는다 (옵저버가 여러 번 불려도 안전)', () => {
     const once = mergeTimeline([snap('a')], [snap('a'), snap('b')], 1);
     expect(hashes(mergeTimeline(once, [snap('a'), snap('b')], 2))).toEqual(['a', 'b']);

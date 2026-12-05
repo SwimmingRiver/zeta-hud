@@ -7,7 +7,8 @@ export type ContentMessage =
       type: 'status';
       visible: Omit<StatusSnapshot, 'capturedAt'>[]; // 현재 화면의 펼친 상태창 전체, DOM 순서
       collapsedCount: number;
-      latestIsCollapsed: boolean; // DOM상 마지막 상태창이 접혀 있음 → 최신 턴을 못 읽었을 수 있음
+      latestIsCollapsed: boolean; // 대화 끝이 보이고, DOM상 마지막 상태창이 접혀 있음 → 최신 턴을 못 읽었을 수 있음
+      atEnd: boolean; // 화면에 대화 끝(최신 메시지)이 있음. 아니면 보이는 상태창은 예전 턴
     }
   | { type: 'pin'; card: NewCard };
 

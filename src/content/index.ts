@@ -4,6 +4,7 @@ import { loadSettings, SETTINGS_KEY, type Settings } from '../shared/settings';
 import { markCaptured, setHideCaptured } from './hideStatus';
 import { installAltSelect } from './altSelect';
 import { setupPinPopup } from './pinPopup';
+import { isAtConversationEnd } from './scrollEnd';
 import { findStatusWindows, parseStatusWindow } from './statusParser';
 
 // frame.pingpong.ai는 제타 외 서비스에서도 쓰일 수 있으므로 제타가 부모일 때만 동작한다.
@@ -15,14 +16,17 @@ if (isZetaFrame(location.hash)) {
     const results = wins.map(parseStatusWindow);
     wins.forEach((win, i) => markCaptured(win, results[i]!));
     const visible = results.flatMap((r) => (r.kind === 'expanded' ? [r.snapshot] : []));
+    const atEnd = isAtConversationEnd(wins[0]);
     const msg: ContentMessage = {
       type: 'status',
       visible,
       collapsedCount: results.length - visible.length,
-      latestIsCollapsed: results.at(-1)?.kind === 'collapsed',
+      // 위로 올라가 있으면 DOM의 마지막 상태창은 최신이 아니다
+      latestIsCollapsed: atEnd && results.at(-1)?.kind === 'collapsed',
+      atEnd,
     };
     // 스트리밍 중에는 변이가 많으므로 결과가 바뀐 경우에만 보낸다.
-    const signature = JSON.stringify([visible.map((s) => s.hash), msg.collapsedCount, msg.latestIsCollapsed]);
+    const signature = JSON.stringify([visible.map((s) => s.hash), msg.collapsedCount, msg.latestIsCollapsed, atEnd]);
     if (signature === lastSignature) return;
     lastSignature = signature;
     chrome.runtime.sendMessage(msg).catch(() => {
